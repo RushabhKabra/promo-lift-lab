@@ -132,6 +132,19 @@ CI uses the committed slice in `data/fixtures` and does not download anything. T
 
 [`docs/metrics-glossary.md`](docs/metrics-glossary.md). The short version: net sales are cash the retailer received. Gross adds the three discount fields back. Baseline is the product-store's own non-feature weeks, silent weeks included as zero, and I also publish the conditional ring so the 61% is not doing quiet work. Incremental sales are never quoted without that method. Campaign ROI is incremental net sales divided by coupon and match discounts. Forecast MAPE is sales-weighted, on the last 12 weeks, one step ahead. A household is promo-sensitive at an 18% discount share of the pre-discount ring and at least 8 baskets.
 
+## How I treat a promotion as an experiment
+
+This is not a randomized A/B test. The campaigns were not randomized; someone chose the mailed households, and someone chose the display and the mailer.
+
+What I still do, because I would not want a headline to decide a spend:
+
+1. Define a baseline first (the product-store's own quiet weeks, silent weeks counted as zero), then measure the feature week against it.
+2. Report whether the change is meaningful in more than one way: feature weeks added **60.97%** in net sales versus their own quiet weeks, but on weeks that actually sold, the average ring rose only **10.50%**. I publish both, because most of the headline is "a sale happened."
+3. Compare methods on a holdout: on the last 12 weeks, a four-week moving average beat a gradient-boosted model (**8.70%** vs **13.12%** sales-weighted MAPE), so the simpler, explainable default stayed.
+4. The build fails if reconciled totals drift by more than $1 or 0.01%, so the write-up sits on checked data.
+
+The Limits section still applies: the panel is frequent shoppers, there is no cost of goods, and the matched baseline covers 39% of non-fuel feature sales, not all of them.
+
 ## Limits
 
 These campaigns were not randomized. Someone chose the mailed households. The panel is frequent shoppers, not every household a store sees. There is no cost of goods, so ROI is not a margin. The promotions file is large, and the matched baseline covers 39% of non-fuel feature sales, not all of them. The optional model can phrase a true number badly. The sources under the answer are the check. This mirror has no negative quantities, so I do not report a return rate.
